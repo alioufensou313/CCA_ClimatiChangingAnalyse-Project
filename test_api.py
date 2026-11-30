@@ -121,23 +121,15 @@ for city in cities:
         all_dataframes.append(city_dataframe)
 
 
-# 5. COMBINE ALL BATCHES
+
+# 5. COMBINE ALL LOCATIONS INTO ONE DATAFRAME
 
 daily_dataframe = pd.concat(
     all_dataframes, ignore_index=True
 )
-
 print("All batches combined!")
 
-
-# 6. COMBINE ALL LOCATIONS INTO ONE DATAFRAME
-
-daily_dataframe = pd.concat(
-    all_dataframes, ignore_index=True
-)
-
-
-# 7. CREATE ADDITIONAL ANALYSIS VARIABLES
+# 6. CREATE ADDITIONAL ANALYSIS VARIABLES
 
 # Convert sunshine duration from seconds to hours
 daily_dataframe["sunshine_hours"] = (
@@ -151,7 +143,7 @@ daily_dataframe["feels_like_difference"] = (
 )
 
 
-# 8. DISPLAY of the DATASET
+# 7. DISPLAY of the DATASET
 
 print("\nFirst five rows:")
 print(daily_dataframe.head())
@@ -166,7 +158,7 @@ print("\nCities per climate group:")
 print(daily_dataframe.groupby("group")["city"].nunique())
 
 
-# 9. VALIDATE DATA QUALITY
+# 8. VALIDATE DATA QUALITY
 
 print("\nMissing values:")
 print(daily_dataframe.isnull().sum())

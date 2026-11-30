@@ -1,5 +1,6 @@
 
 import pandas as pd
+import numpy as np
 from pathlib import Path
 
 # ==========================================
@@ -122,7 +123,6 @@ annual_summary = (
 
 # TEMPERATURE TREND BY CITY
 
-import numpy as np
 
 trend_results = []
 
