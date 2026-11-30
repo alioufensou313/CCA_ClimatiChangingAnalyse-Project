@@ -121,6 +121,11 @@ annual_summary = (
     .round(2)
 )
 
+# Save the annual summary
+annual_summary.to_csv("outputs/annual_summary.csv", index=False)
+
+print("Annual summary saved successfully!")
+
 # TEMPERATURE TREND BY CITY
 
 
